@@ -288,27 +288,27 @@
         <col style="width: 50%" />
         </colgroup>
         <thead>
-        <tr class="header">
+        <tr>
         <th>Alternative</th>
         <th>Why Rejected</th>
         </tr>
         </thead>
         <tbody>
-        <tr class="odd">
+        <tr>
         <td>Pure SQL <code>INSERT</code> with plaintext passwords</td>
         <td>Passwords would be stored unhashed — security violation</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>PostgreSQL <code>ON CONFLICT DO NOTHING</code></td>
         <td>Not supported by H2; breaks test environment
         compatibility</td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td>Application-level <code>DataSeeder.java</code> only</td>
         <td>Only runs in non-production profiles; cannot seed production
         on first deploy</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>Liquibase custom task</td>
         <td>Adds Liquibase as a second migration tool alongside Flyway —
         rejected when Flyway was chosen over Liquibase</td>
