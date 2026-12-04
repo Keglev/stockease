@@ -48,6 +48,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           path: .ci-scripts
+          persist-credentials: false
 
       # Staging the scripts outside the worktree leaves the gh-pages tree exactly as the sync
       # script expects: its wipe exclusion list stays untouched, and no helper directory can

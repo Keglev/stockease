@@ -51,6 +51,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       # The four setup and build steps below mirror docs-pipeline.yml, which remains the source of
       # truth for how the site is built - it is what publishes it. They are duplicated rather than
