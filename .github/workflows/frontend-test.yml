@@ -19,9 +19,12 @@ on:
       - '.github/workflows/frontend-test.yml'
   workflow_dispatch:
 
+# A pull request run is superseded by its next push and is cancelled. Every main
+# commit gets a group of its own, so no release build is cancelled or dropped as
+# a pending run; the deploy workflows serialise the releases.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -32,6 +35,9 @@ jobs:
     # branch-protection check matches this name, so whichever side a PR
     # touches, a job with the required name reports on it.
     runs-on: ubuntu-latest
+    # Ends a hung step long before GitHub's 360-minute default; the job normally
+    # finishes within a few minutes.
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: frontend

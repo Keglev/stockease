@@ -21,15 +21,20 @@ permissions:
   contents: write
   actions: read
 
-# Prevent concurrent gh-pages pushes — parallel runs cause branch merge conflicts
+# One gh-pages push at a time (parallel pushes conflict), none dropped: queue: max
+# keeps every pending publish.
 concurrency:
   group: ghpages-deploy
   cancel-in-progress: false
+  queue: max
 
 jobs:
   deploy-ghpages:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
+    # Ends a hung step long before GitHub's 360-minute default; the job normally
+    # finishes within a few minutes.
+    timeout-minutes: 10
 
     steps:
       - name: Checkout gh-pages branch

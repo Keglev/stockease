@@ -19,9 +19,13 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# One release at a time, in order, and never cancelled: a cancelled or dropped run
+# would leave a tested commit unreleased. queue: max keeps every pending run;
+# without it GitHub keeps one and cancels the others.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: deploy-backend
+  cancel-in-progress: false
+  queue: max
 
 permissions:
   contents: read
@@ -38,21 +42,8 @@ jobs:
         && github.event.workflow_run.event != 'pull_request')
       || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    # Without this the GitHub default of 360 minutes applies, which is how run
-    # 32271377304 was still "in progress" an hour later against 18-19s for every
-    # healthy run, until someone cancelled it by hand. The scripts now bound their
-    # own requests; this bounds the job even if a step finds a way to hang that
-    # they do not cover, so no run can outlive its own budget again.
-    #
-    # 38 minutes sits just above the poll's worst case: koyeb-wait-healthy.sh gives
-    # up on a 2100s (35 minute) wall-clock budget and can be at most one 15s request
-    # past it, leaving roughly two and a half minutes for checkout, the Dockerfile
-    # check and the redeploy POST.
-    #
-    # It was 15, sized against a 600s budget that was itself sized against the 18-19s
-    # "deploys" - which measured the old instance answering while the new one built,
-    # and never timed a build at all. The budget now contains a real one; see the
-    # poll script's header.
+    # Above koyeb-wait-healthy.sh's worst case: its 2100 s budget (Koyeb's 30-minute
+    # build cap plus 5 minutes) and one last 15 s request, plus checkout and the POST.
     timeout-minutes: 38
 
     steps:

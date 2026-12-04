@@ -32,6 +32,9 @@ permissions:
 jobs:
   reset:
     runs-on: ubuntu-latest
+    # Above the reset script's worst case: four curl attempts of up to 120 s with
+    # 30 s between them.
+    timeout-minutes: 15
 
     env:
       # Production apiBaseUrl, from frontend/src/environments/environment.ts.

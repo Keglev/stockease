@@ -47,6 +47,9 @@ jobs:
     # required name reports on it. A PR touching both docs and backend gets two checks under this
     # name, and both must pass.
     runs-on: ubuntu-latest
+    # Ends a hung step long before GitHub's 360-minute default; the job normally
+    # finishes within a few minutes.
+    timeout-minutes: 10
 
     steps:
       - name: Checkout
