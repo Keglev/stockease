@@ -52,6 +52,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
 
       # Each trigger brings a different set of reports, and never all of them:
       #   Backend Tests   -> JaCoCo

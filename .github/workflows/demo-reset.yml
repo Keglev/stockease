@@ -43,6 +43,8 @@ jobs:
       # shell, does not travel inside the workflow file.
       - name: Checkout scripts
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Reset demo data
         env:
