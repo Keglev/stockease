@@ -92,7 +92,7 @@ Both screens exist in English and German, light and dark. The full set is on the
 
 ## Testing and code quality
 
-**Backend** - 658 test methods across 120 files, combining unit tests, Spring slices, and integration tests against real PostgreSQL through Testcontainers rather than an in-memory substitute. Module boundaries are verified on every build; a violation fails CI.
+**Backend** - 660 test methods across 121 files, combining unit tests, Spring slices, and integration tests against real PostgreSQL through Testcontainers rather than an in-memory substitute. Module boundaries are verified on every build; a violation fails CI.
 
 **Frontend** - 1033 tests across 95 files under Vitest, at 99.1% statement coverage. Component specs assert on rendered output through the real template, and dependencies are substituted at injection seams rather than by mocking modules.
 
@@ -170,7 +170,7 @@ There is one environment: production. Pull requests get the full check suite and
 
 - **Backend** - Docker image built by Koyeb from the repository's Dockerfile, fronted by a health probe.
 - **Frontend** - static bundle on Vercel's CDN, with a rewrite that lets client-side routing survive a direct visit to a deep link.
-- **Database** - PostgreSQL on Supabase, its schema owned by 23 Flyway migrations (V1-V23) with Hibernate in validate-only mode.
+- **Database** - PostgreSQL on Supabase, its schema owned by 24 Flyway migrations (V1-V24) with Hibernate in validate-only mode.
 - **Documentation** - GitHub Pages, published from a build artifact rather than a committed site.
 
 ## License
